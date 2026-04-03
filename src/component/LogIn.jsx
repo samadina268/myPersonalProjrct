@@ -127,7 +127,6 @@ const LogIn = () => {
                 <div className="flex items-center">
                   <input
                     type="checkbox"
-                    required
                     id="remindMe"
                     name="remindMe"
                     className=""
@@ -150,7 +149,7 @@ const LogIn = () => {
               Don't have an account?{" "}
               <span
                 className="font-semibold text-green-600  hover:text-green-700 cursor-pointer"
-                onClick={() => navigate("/Register")}
+                onClick={() => (navigate("/Register"), window.scrollTo(0, 0))}
               >
                 Register here
               </span>
@@ -161,14 +160,18 @@ const LogIn = () => {
             By continuing, you agree to our{" "}
             <span
               className="text-green-600 font-semibold hover:text-green-700 hover:underline underline-offset-2 cursor-pointer"
-              onClick={() => navigate("/TermServices")}
+              onClick={() => {navigate("/TermServices");  setTimeout(() => {
+                        window.scrollTo({ top: 0, behavior: "instant" })
+                      }, 0)}}
             >
               Terms of Service
             </span>{" "}
             and{" "}
             <span
               className="text-green-600 font-semibold hover:text-green-700  hover:underline underline-offset-2 cursor-pointer"
-              onClick={() => navigate("/PrivacyPolicy")}
+              onClick={() => {navigate("/PrivacyPolicy");  setTimeout(() => {
+                        window.scrollTo({ top: 0, behavior: "instant" })
+                      }, 0)}}
             >
               Privacy Policy
             </span>

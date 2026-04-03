@@ -6,12 +6,19 @@ import LogIn from "./component/LogIn";
 import PrivacyPolicy from "./component/PrivacyPolicy";
 import TermServices from "./component/TermServices";
 import Dashboard from "./component/Dashboard";
+import AllContext from "../allContext/AllContext";
 import { Toaster } from "sonner";
 
 function App() {
+  const scrollToSection = (id) => {
+   const section = document.getElementById(id)
+   section?.scrollIntoView({behavior: "smooth"})
+  } 
+  
   return (
     <div>
-      <Toaster/>
+      <AllContext.Provider value={{scrollToSection}}>
+        <Toaster/>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/landing" element={<Landing />} />
@@ -22,6 +29,7 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="*" element={<h1>path not available</h1>} />
       </Routes>
+      </AllContext.Provider>
     </div>
   );
 }

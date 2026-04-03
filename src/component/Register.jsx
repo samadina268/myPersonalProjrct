@@ -13,7 +13,7 @@ const Register = () => {
   const [phoneNumber, setphoneNumber] = useState("");
   const [password, setpassword] = useState("");
   const [conPassword, setconPassword] = useState("");
-  const [loading , setloading] = useState(false)
+  const [loading, setloading] = useState(false);
 
   const schema = Joi.object({
     fullName: Joi.string().min(6).max(30).required(),
@@ -24,7 +24,8 @@ const Register = () => {
       })
       .required(),
     phoneNumber: Joi.string()
-      .pattern(/^\+?[0-9]{10,15}$/).required()
+      .pattern(/^\+?[0-9]{10,15}$/)
+      .required()
       .messages({
         "string.empty": "Enter your phone number",
         "string.pattern.base": "Use a valid phone number with 10 to 15 digits",
@@ -45,31 +46,30 @@ const Register = () => {
     }),
   });
 
-  const handleregister = async (e) =>{
-     e.preventDefault()
+  const handleregister = async (e) => {
+    e.preventDefault();
 
-     const data = {fullName, email, phoneNumber, password, conPassword}
+    const data = { fullName, email, phoneNumber, password, conPassword };
 
-     const {error} = schema.validate(data)
+    const { error } = schema.validate(data);
 
-     if(error){
-      toast.error(error.details[0].message)
-      return
-     }
-     setloading(true)
-     try{
-       await new Promise((resolve) => setTimeout(resolve, 2000));
-      toast.success("Account created successfully")
-      navigate("/LogIn")
-     }catch(error){
-      console.log(error)
-      toast.error("Registion failed, Please try again.")
-     }finally{
-      setloading(false)
-     }
-
-     
-  }
+    if (error) {
+      toast.error(error.details[0].message);
+      return;
+    }
+    setloading(true);
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      toast.success("Account created successfully");
+      navigate("/LogIn");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } catch (error) {
+      console.log(error);
+      toast.error("Registion failed, Please try again.");
+    } finally {
+      setloading(false);
+    }
+  };
 
   return (
     <div className="bg-gradient-to-br from-green-50 to-yellow-50">
@@ -86,7 +86,10 @@ const Register = () => {
           <div className="border-2 border-green-200 rounded-2xl bg-white py-8 px-6 mt-8 w-full max-w-md mx-auto">
             <form onSubmit={handleregister}>
               <div>
-                <label htmlFor="fullName" className="text-gray-900 font-semibold">
+                <label
+                  htmlFor="fullName"
+                  className="text-gray-900 font-semibold"
+                >
                   Full Name *
                 </label>
                 <div className="flex border-2 gap-2 items-center border-gray-400 rounded-2xl py-3 px-3 focus-within:border-green-500 mt-1">
@@ -220,26 +223,37 @@ const Register = () => {
                   name="terms&conditions"
                   className="mt-1"
                 />
-                <label htmlFor="terms&conditions" className="text-sm ms-3">
+                <label htmlFor="terms&conditions" className="text-sm ms-3 flex">
                   I agree to the{" "}
                   <span
-                    className="text-green-600 font-semibold hover:text-green-700 hover:underline underline-offset-2 cursor-pointer"
-                    onClick={() => navigate("/TermServices")}
+                    className="px-1 text-green-600 font-semibold hover:text-green-700 hover:underline underline-offset-2 cursor-pointer"
+                    onClick={() => {
+                      navigate("/TermServices");
+                      setTimeout(() => {
+                        window.scrollTo({ top: 0, behavior: "instant" })
+                      }, 0);
+                    }}
                   >
                     Terms of Service
                   </span>{" "}
                   and{" "}
                   <span
-                    className="text-green-600 font-semibold hover:text-green-700  hover:underline underline-offset-2 cursor-pointer"
-                    onClick={() => navigate("/PrivacyPolicy")}
+                    className="ps-1 text-green-600 font-semibold hover:text-green-700  hover:underline underline-offset-2 cursor-pointer"
+                    onClick={() => {navigate("/PrivacyPolicy"); setTimeout(() => {
+                        window.scrollTo({ top: 0, behavior: "instant" })
+                      }, 0)}}
                   >
                     Privacy Policy
                   </span>
                 </label>
               </div>
 
-              <button className="w-full text-center border-2 text-white bg-green-600 py-3 hover:bg-green-800 rounded-2xl font-bold" type="submit" disabled={loading}>
-                {loading ? "Create Account ..." : "Create Account"}
+              <button
+                className="w-full text-center border-2 text-white bg-green-600 py-3 hover:bg-green-800 rounded-2xl font-bold"
+                type="submit"
+                disabled={loading}
+              >
+                {loading ? "Creating Account ..." : "Create Account"}
               </button>
             </form>
 
@@ -247,7 +261,7 @@ const Register = () => {
               Already have an account?{" "}
               <span
                 className="font-semibold text-green-600  hover:text-green-700 cursor-pointer"
-                onClick={() => navigate("/LogIn")}
+                onClick={() => (navigate("/LogIn"), window.scrollTo(0, 0))}
               >
                 Login here
               </span>

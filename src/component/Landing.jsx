@@ -1,23 +1,27 @@
 import {MoveRight, Check, Zap  ,Shield ,TrendingUp   } from "lucide-react"
 import Footer from "./Footer";
 import {useNavigate } from "react-router-dom";
+import AllContext from "../../allContext/AllContext";
+import { useContext } from "react";
+
 
 const Landing = () => {
 
     const navigate = useNavigate()
+    const {scrollToSection} = useContext(AllContext)
 
   return (
-    <div className="scroll-smooth">
+    <div className="">
       <header className="border-b">
         <div className="max-w-[90%] mx-auto">
           <div className="flex justify-between ">
             <div className=" py-4 px-2 text-xl font-bold">My Logo</div>
             <div className="  py-4 ">
               <div className="flex gap-5 ">
-                <button className="block hover:text-green-500   text-black text-lg">
+                <button onClick={() => (navigate("/LogIn"), window.scrollTo(0, 0))} className="block hover:text-green-500   text-black text-lg">
                   Login
                 </button>
-                <button  onClick={() => navigate("/Register")} className="block bg-green-600 hover:bg-green-900 text-white rounded-2xl py-2 px-6 border-none text-lg">
+                <button  onClick={() => (navigate("/Register"), window.scrollTo(0, 0))} className="block bg-green-600 hover:bg-green-900 text-white rounded-2xl py-2 px-6 border-none text-lg">
                   Get Started
                 </button>
               </div>
@@ -46,10 +50,10 @@ const Landing = () => {
               </p>
 
               <div className="gap-7 grid md:grid-cols-2 pt-9">
-              <button  onClick={() => navigate("/Register")} className=" px-5 rounded-xl  flex items-center gap-3 text-white bg-green-600 hover:bg-green-900 border-none text-lg py-4  justify-center ">
+              <button  onClick={() => (navigate("/Register"), window.scrollTo(0, 0))} className=" px-5 rounded-xl  flex items-center gap-3 text-white bg-green-600 hover:bg-green-900 border-none text-lg py-4  justify-center ">
                  Start Trading <MoveRight />
               </button>
-              <a href="#why-us" className="py-3 px-5 rounded-xl border-2 border-green-600 bg-transparent  justify-center hover:bg-green-100 text-green-700 text-lg md:me-5 flex">
+              <a onClick={(e) => {e.preventDefault(); scrollToSection("why-us")}} href="#why-us" className="py-3 px-5 rounded-xl border-2 border-green-600 bg-transparent  justify-center hover:bg-green-100 text-green-700 text-lg md:me-5 flex">
                 Learn More
               </a>
               </div>
@@ -101,7 +105,7 @@ const Landing = () => {
                     </div>
 
                     <div className="pt-6">
-                        <button  onClick={() => navigate("/Register")} className="w-full text-center border-2 text-white bg-green-600 py-3 hover:bg-green-800 rounded-2xl">
+                        <button  onClick={() => (navigate("/Register"), window.scrollTo(0, 0))} className="w-full text-center border-2 text-white bg-green-600 py-3 hover:bg-green-800 rounded-2xl">
                             Start Trading Now
                         </button>
                     </div>
@@ -196,7 +200,7 @@ const Landing = () => {
             <p className="text-white py-5 text-center">
                 Join thousands of Nigerians trading Bitcoin with confidence. Create your free account in minutes.
             </p>
-            <button  onClick={() => navigate("/Register")} className="mt-3 py-3 px-7 text-green-700 rounded-xl bg-white  items-center justify-center flex text-center mx-auto hover:bg-green-50">
+            <button  onClick={() => (navigate("/Register"),window.scrollTo(0, 0))} className="mt-3 py-3 px-7 text-green-700 rounded-xl bg-white  items-center justify-center flex text-center mx-auto hover:bg-green-50">
                 Create Free Account
             </button>
            </div>
